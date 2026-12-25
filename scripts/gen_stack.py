@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync tech stack and featured projects SVGs plus README badges from GitHub."""
+"""Sync tech stack, GitHub telemetry, and featured projects SVGs from GitHub."""
 
 from __future__ import annotations
 
@@ -22,65 +22,22 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = ROOT / "assets"
 README_PATH = ROOT / "README.md"
 
+# Harmonized Deep Cosmos / Interstellar palette (amber primary, ice-blue secondary, muted celestial tones).
 LANG_COLORS: dict[str, str] = {
-    "Python": "#a855f7",
-    "Dart": "#22d3ee",
-    "C++": "#ec4899",
-    "CMake": "#818cf8",
-    "HTML": "#f97316",
+    "Python": "#f59e0b",
+    "Dart": "#7dd3fc",
+    "C++": "#a78bfa",
+    "CMake": "#94a3b8",
+    "HTML": "#fcd34d",
     "CSS": "#38bdf8",
-    "JavaScript": "#facc15",
+    "JavaScript": "#fbbf24",
     "TypeScript": "#60a5fa",
     "Kotlin": "#c084fc",
-    "Swift": "#fb7185",
-    "Dockerfile": "#0ea5e9",
-    "C": "#94a3b8",
-    "Jupyter Notebook": "#f59e0b",
+    "Swift": "#f87171",
+    "Dockerfile": "#38bdf8",
+    "C": "#cbd5e1",
+    "Jupyter Notebook": "#fb923c",
     "SQL": "#34d399",
-}
-
-SKILLICON_MAP: dict[str, str] = {
-    "Python": "py",
-    "Dart": "dart",
-    "C++": "cpp",
-    "CMake": "cmake",
-    "HTML": "html",
-    "CSS": "css",
-    "JavaScript": "js",
-    "TypeScript": "ts",
-    "Flutter": "flutter",
-    "Firebase": "firebase",
-    "Docker": "docker",
-    "Flask": "flask",
-    "FastAPI": "fastapi",
-    "Django": "django",
-    "SQLite": "sqlite",
-    "PostgreSQL": "postgres",
-    "MySQL": "mysql",
-    "MongoDB": "mongodb",
-    "Node.js": "nodejs",
-    "React": "react",
-    "Next.js": "nextjs",
-    "Vue": "vue",
-    "Tailwind CSS": "tailwind",
-    "Express": "express",
-    "Vite": "vite",
-    "PyTorch": "pytorch",
-    "TensorFlow": "tensorflow",
-    "Scikit-learn": "sklearn",
-    "Linux": "linux",
-}
-
-SHIELD_BADGE_MAP: dict[str, tuple[str, str]] = {
-    "Pandas": ("Pandas", "pandas"),
-    "NumPy": ("NumPy", "numpy"),
-    "Gradio": ("Gradio", "gradio"),
-    "Pydantic": ("Pydantic", "pydantic"),
-    "Hugging Face": ("Hugging_Face", "huggingface"),
-    "Jupyter": ("Jupyter", "jupyter"),
-    "Streamlit": ("Streamlit", "streamlit"),
-    "SQLAlchemy": ("SQLAlchemy", "sqlalchemy"),
-    "SQL": ("SQL", "databricks"),
 }
 
 PY_DEP_PATTERNS: list[tuple[str, str]] = [
@@ -167,6 +124,70 @@ def fetch_non_fork_repos() -> list[dict[str, Any]]:
         for r in repos
         if not r.get("fork") and r.get("name", "").lower() != USERNAME.lower()
     ]
+
+
+def fetch_user_telemetry(repos: list[dict[str, Any]]) -> dict[str, Any]:
+    """Fetch real GitHub profile telemetry (repos, stars, followers, 1-year contributions)."""
+    total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos)
+    followers: int | None = None
+    contributions_year: int | None = None
+
+    try:
+        user = api_get_json(f"https://api.github.com/users/{USERNAME}")
+        followers = int(user.get("followers", 0))
+    except (urllib.error.URLError, TimeoutError, ValueError, KeyError):
+        pass
+
+    token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if token:
+        query = """
+        query($login: String!) {
+          user(login: $login) {
+            contributionsCollection {
+              contributionCalendar {
+                totalContributions
+              }
+            }
+          }
+        }
+        """
+        payload = json.dumps({"query": query, "variables": {"login": USERNAME}}).encode("utf-8")
+        req = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=payload,
+            headers={**_headers("application/json"), "Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            contributions_year = int(
+                data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"]
+            )
+        except (urllib.error.URLError, TimeoutError, KeyError, TypeError, ValueError, json.JSONDecodeError):
+            pass
+
+    if contributions_year is None:
+        # Fallback for local runs without GITHUB_TOKEN using the public contributions page.
+        req = urllib.request.Request(
+            f"https://github.com/users/{USERNAME}/contributions",
+            headers={"User-Agent": "1AbidD-profile-sync"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                page = resp.read().decode("utf-8", errors="replace")
+            m = re.search(r"([\d,]+)\s+contributions?\s+in the last year", page)
+            if m:
+                contributions_year = int(m.group(1).replace(",", ""))
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            pass
+
+    return {
+        "public_repos": len(repos),
+        "total_stars": total_stars,
+        "followers": followers,
+        "contributions_year": contributions_year,
+    }
 
 
 def collect_stack(repos: list[dict[str, Any]]) -> tuple[list[tuple[str, int, float]], list[str]]:
@@ -326,7 +347,7 @@ def fetch_featured_projects(fallback_repos: list[dict[str, Any]]) -> tuple[list[
                     "stars": int(n.get("stargazerCount", 0)),
                     "pushed_at": (n.get("pushedAt") or "")[:10],
                     "language": (n.get("primaryLanguage") or {}).get("name") or "Unknown",
-                    "color": (n.get("primaryLanguage") or {}).get("color"),
+                    "color": LANG_COLORS.get((n.get("primaryLanguage") or {}).get("name") or ""),
                 }
                 for n in nodes
                 if n and not n.get("isFork")
@@ -368,106 +389,147 @@ def truncate(text: str, max_len: int) -> str:
 def render_tech_stack_svg(
     lang_rows: list[tuple[str, int, float]],
     tools: list[str],
-    repo_count: int,
+    telemetry: dict[str, Any],
 ) -> str:
-    bar_start_y = 66
-    bar_gap = 34
-    bars_svg: list[str] = []
-    bar_max_w = 576
+    """Render Interstellar Observatory telemetry, language spectrum, and detected tooling SVG."""
+    # Top telemetry metric columns (only real GitHub values; omit unavailable metrics cleanly).
+    metrics: list[tuple[str, str, str]] = [
+        ("PUBLIC REPOS", str(telemetry["public_repos"]), "#f8fafc"),
+        ("DETECTED TOOLS", str(len(tools)), "#7dd3fc"),
+    ]
+    if telemetry.get("contributions_year") is not None:
+        metrics.append(("12M CONTRIBUTIONS", f'{telemetry["contributions_year"]:,}', "#fbbf24"))
+    if telemetry.get("total_stars", 0) > 0:
+        metrics.append(("TOTAL STARS", str(telemetry["total_stars"]), "#fde68a"))
+    elif telemetry.get("followers") is not None:
+        metrics.append(("FOLLOWERS", str(telemetry["followers"]), "#e2e8f0"))
 
+    col_w = 816 / max(1, len(metrics))
+    metrics_svg: list[str] = []
+    for idx, (label, val, val_color) in enumerate(metrics):
+        x = 32 + idx * col_w
+        if idx > 0:
+            metrics_svg.append(
+                f'    <line x1="{x:.1f}" y1="62" x2="{x:.1f}" y2="108" stroke="#1c2538" stroke-width="1"/>'
+            )
+        pad_x = x + (18 if idx > 0 else 0)
+        metrics_svg.append(
+            f'    <text x="{pad_x:.1f}" y="74" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+            f'font-size="10" fill="#94a3b8" letter-spacing="1.2">{html.escape(label)}</text>\n'
+            f'    <text x="{pad_x:.1f}" y="102" font-family="\'Segoe UI\', system-ui, -apple-system, sans-serif" '
+            f'font-size="24" font-weight="700" fill="{val_color}">{html.escape(val)}</text>'
+        )
+
+    # Segmented horizontal spectrum bar across full 816px width (gap-accurate, never clips).
+    spectrum_y = 148
+    spectrum_w = 816.0
+    gap_w = 1.5
+    usable_w = spectrum_w - gap_w * max(0, len(lang_rows) - 1)
+    total_pct = sum(pct for _, _, pct in lang_rows) or 100.0
+    raw_widths = [max(5.0, (pct / total_pct) * usable_w) for _, _, pct in lang_rows]
+    scale = usable_w / sum(raw_widths) if raw_widths else 1.0
+    seg_x = 32.0
+    spectrum_svg: list[str] = []
+    for idx, ((lang, _size, _pct), rw) in enumerate(zip(lang_rows, raw_widths)):
+        color = LANG_COLORS.get(lang, "#f59e0b")
+        w = rw * scale
+        spectrum_svg.append(
+            f'    <rect x="{seg_x:.1f}" y="{spectrum_y}" width="{w:.1f}" height="8" fill="{color}"/>'
+        )
+        seg_x += w + gap_w
+
+    # Two-column language precision breakdown with generous label room.
+    lang_start_y = 182
+    lang_row_h = 30
+    lang_rows_svg: list[str] = []
     for idx, (lang, _size, pct) in enumerate(lang_rows):
-        y = bar_start_y + idx * bar_gap
-        color = LANG_COLORS.get(lang, "#a020f0")
-        fill_w = max(8.0, (pct / 100.0) * bar_max_w)
-        delay = round(idx * 0.12, 2)
-        bars_svg.append(
-            f'    <text x="34" y="{y + 13}" font-family="ui-monospace, \'SFMono-Regular\', Consolas, monospace" '
-            f'font-size="12.5" font-weight="600" fill="#e2e8f0">{html.escape(lang)}</text>\n'
-            f'    <rect x="196" y="{y + 2}" width="{bar_max_w}" height="12" rx="2" fill="#11172e" stroke="#2e1f5e" stroke-width="1"/>\n'
-            f'    <rect class="bar" x="196" y="{y + 2}" width="{fill_w:.1f}" height="12" rx="2" fill="{color}" style="animation-delay:{delay}s"/>\n'
-            f'    <text x="846" y="{y + 13}" text-anchor="end" font-family="ui-monospace, \'SFMono-Regular\', Consolas, monospace" '
-            f'font-size="12" fill="#cbd5e1">{pct:.1f}%</text>'
+        col = idx % 2
+        row = idx // 2
+        x = 32 if col == 0 else 452
+        y = lang_start_y + row * lang_row_h
+        color = LANG_COLORS.get(lang, "#f59e0b")
+        bar_w = 166.0
+        fill_w = max(4.0, (pct / 100.0) * bar_w)
+        lang_rows_svg.append(
+            f'    <circle cx="{x + 5}" cy="{y - 4}" r="3.5" fill="{color}"/>\n'
+            f'    <text x="{x + 17}" y="{y}" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+            f'font-size="12" font-weight="600" fill="#e2e8f0">{html.escape(lang)}</text>\n'
+            f'    <rect x="{x + 158}" y="{y - 8}" width="{bar_w:.0f}" height="6" rx="3" fill="#111d35"/>\n'
+            f'    <rect x="{x + 158}" y="{y - 8}" width="{fill_w:.1f}" height="6" rx="3" fill="{color}"/>\n'
+            f'    <text x="{x + 392}" y="{y}" text-anchor="end" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+            f'font-size="11.5" fill="#94a3b8">{pct:.1f}%</text>'
         )
 
     if not lang_rows:
-        bars_svg.append(
-            f'    <text x="34" y="{bar_start_y + 13}" font-family="ui-monospace, \'SFMono-Regular\', Consolas, monospace" '
+        lang_rows_svg.append(
+            f'    <text x="32" y="{lang_start_y}" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
             f'font-size="12" fill="#94a3b8">No public repository languages detected yet.</text>'
         )
 
-    chips_header_y = bar_start_y + max(1, len(lang_rows)) * bar_gap + 18
+    lang_grid_rows = max(1, (len(lang_rows) + 1) // 2)
+    tools_header_y = lang_start_y + lang_grid_rows * lang_row_h + 16
     chips_svg: list[str] = []
-    cursor_x = 34
-    cursor_y = chips_header_y + 16
-    max_x = 846
+    cursor_x = 32.0
+    cursor_y = tools_header_y + 18
+    max_x = 848.0
 
     for tool in tools:
-        chip_w = max(72, len(tool) * 8 + 26)
+        chip_w = max(56.0, len(tool) * 7.1 + 20.0)
         if cursor_x + chip_w > max_x:
-            cursor_x = 34
-            cursor_y += 34
-        pts = (
-            f"{cursor_x + 6},{cursor_y} {cursor_x + chip_w},{cursor_y} "
-            f"{cursor_x + chip_w},{cursor_y + 20} {cursor_x + chip_w - 6},{cursor_y + 26} "
-            f"{cursor_x},{cursor_y + 26} {cursor_x},{cursor_y + 6}"
-        )
+            cursor_x = 32.0
+            cursor_y += 32
         chips_svg.append(
-            f'    <polygon points="{pts}" fill="#10162c" stroke="#7c3aed" stroke-width="1"/>\n'
-            f'    <rect x="{cursor_x + 8}" y="{cursor_y + 10}" width="5" height="5" fill="#22d3ee"/>\n'
-            f'    <text x="{cursor_x + 19}" y="{cursor_y + 17}" font-family="ui-monospace, \'SFMono-Regular\', Consolas, monospace" '
-            f'font-size="11.5" fill="#e2e8f0">{html.escape(tool)}</text>'
+            f'    <rect x="{cursor_x:.1f}" y="{cursor_y}" width="{chip_w:.1f}" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>\n'
+            f'    <text x="{cursor_x + chip_w / 2:.1f}" y="{cursor_y + 16}" text-anchor="middle" '
+            f'font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">{html.escape(tool)}</text>'
         )
-        cursor_x += chip_w + 10
+        cursor_x += chip_w + 7.0
 
-    height = cursor_y + 52
+    height = int(cursor_y + 48)
     synced = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    frame_pts = f"16,4 864,4 876,16 876,{height - 16} 864,{height - 4} 16,{height - 4} 4,{height - 16} 4,16"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 {height}" width="880" height="{height}" role="img" aria-label="Auto-synced GitHub tech stack for 1AbidD">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 {height}" width="880" height="{height}" role="img" aria-label="Auto-synced GitHub telemetry and tech stack for 1AbidD">
   <defs>
     <linearGradient id="tsBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060914"/>
-      <stop offset="100%" stop-color="#0f1229"/>
+      <stop offset="0%" stop-color="#05070c"/>
+      <stop offset="100%" stop-color="#0b101b"/>
     </linearGradient>
-    <linearGradient id="tsBorder" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#7c3aed"/>
-      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#a020f0"/>
-    </linearGradient>
+    <clipPath id="spectrumClip">
+      <rect x="32" y="{spectrum_y}" width="{spectrum_w:.0f}" height="8" rx="4"/>
+    </clipPath>
   </defs>
-  <style>
-    .bar {{
-      transform-box: fill-box;
-      transform-origin: left center;
-      animation: grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }}
-    @keyframes grow {{
-      from {{ transform: scaleX(0); opacity: 0.4; }}
-      to {{ transform: scaleX(1); opacity: 1; }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      .bar {{ animation: none; }}
-    }}
-  </style>
 
-  <polygon points="{frame_pts}" fill="url(#tsBg)" stroke="url(#tsBorder)" stroke-width="1.4"/>
-  <polyline points="4,36 4,16 16,4 42,4" fill="none" stroke="#22d3ee" stroke-width="2"/>
-  <polyline points="838,{height - 4} 864,{height - 4} 876,{height - 16} 876,{height - 36}" fill="none" stroke="#a020f0" stroke-width="2"/>
+  <rect x="0.5" y="0.5" width="879" height="{height - 1}" rx="12" fill="url(#tsBg)" stroke="#1c2538" stroke-width="1.2"/>
 
-  <g font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace">
-    <rect x="34" y="24" width="6" height="6" fill="#a020f0"/>
-    <text x="48" y="31" font-size="12" font-weight="700" fill="#c4b5fd" letter-spacing="1.2">TELEMETRY // LANGUAGE DISTRIBUTION</text>
-    <text x="846" y="31" text-anchor="end" font-size="10.5" fill="#94a3b8">{repo_count} PUBLIC REPOS (NO FORKS) | SYNC {synced}</text>
-    <line x1="34" y1="44" x2="846" y2="44" stroke="#312e81" stroke-width="1"/>
+  <!-- Subtle top-right observatory arc motif -->
+  <circle cx="848" cy="18" r="68" fill="none" stroke="#1c2538" stroke-width="0.7" stroke-dasharray="3 6" opacity="0.65"/>
+
+  <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">
+    <polygon points="36,24 40,28 36,32 32,28" fill="#f59e0b"/>
+    <text x="50" y="32" font-size="11.5" font-weight="700" fill="#f8fafc" letter-spacing="1.4">TELEMETRY // STACK &amp; ACTIVITY</text>
+    <text x="848" y="32" text-anchor="end" font-size="10.5" fill="#94a3b8">AUTO-SYNC {synced}</text>
+    <line x1="32" y1="46" x2="848" y2="46" stroke="#1c2538" stroke-width="1"/>
   </g>
 
   <g>
-{chr(10).join(bars_svg)}
+{chr(10).join(metrics_svg)}
   </g>
 
-  <g font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace">
-    <line x1="34" y1="{chips_header_y - 16}" x2="846" y2="{chips_header_y - 16}" stroke="#312e81" stroke-width="1"/>
-    <text x="34" y="{chips_header_y + 2}" font-size="11" font-weight="700" fill="#67e8f9" letter-spacing="1">DETECTED FRAMEWORKS &amp; TOOLING (FROM REPO FILES)</text>
+  <line x1="32" y1="122" x2="848" y2="122" stroke="#1c2538" stroke-width="1"/>
+  <text x="32" y="139" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#94a3b8" letter-spacing="1.2">LANGUAGE SPECTRUM (NON-FORK PUBLIC REPOS)</text>
+
+  <rect x="32" y="{spectrum_y}" width="{spectrum_w:.0f}" height="8" rx="4" fill="#111d35"/>
+  <g clip-path="url(#spectrumClip)">
+{chr(10).join(spectrum_svg)}
+  </g>
+
+  <g>
+{chr(10).join(lang_rows_svg)}
+  </g>
+
+  <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">
+    <line x1="32" y1="{tools_header_y - 14}" x2="848" y2="{tools_header_y - 14}" stroke="#1c2538" stroke-width="1"/>
+    <text x="32" y="{tools_header_y + 4}" font-size="10" font-weight="600" fill="#94a3b8" letter-spacing="1.2">DETECTED FRAMEWORKS &amp; TOOLING</text>
   </g>
 
   <g>
@@ -478,120 +540,104 @@ def render_tech_stack_svg(
 
 
 def render_projects_svg(projects: list[dict[str, Any]], source_tag: str) -> str:
-    card_w = 408
-    card_h = 122
-    gap_x = 24
-    gap_y = 20
-    start_x = 20
-    start_y = 54
-
-    rows = max(1, (len(projects) + 1) // 2)
-    height = start_y + rows * card_h + (rows - 1) * gap_y + 22
-    cards_svg: list[str] = []
+    """Render an editorial Mission Log: lead spotlight repo + compact hairline manifest rows."""
+    elements: list[str] = []
+    y = 62
 
     for idx, proj in enumerate(projects):
-        col = idx % 2
-        row = idx // 2
-        x = start_x + col * (card_w + gap_x)
-        y = start_y + row * (card_h + gap_y)
-        cut = 12
-        pts = (
-            f"{x + cut},{y} {x + card_w - cut},{y} {x + card_w},{y + cut} "
-            f"{x + card_w},{y + card_h - cut} {x + card_w - cut},{y + card_h} "
-            f"{x + cut},{y + card_h} {x},{y + card_h - cut} {x},{y + cut}"
-        )
-
-        title = html.escape(truncate(proj["name"], 32))
+        name = html.escape(truncate(proj["name"], 52))
         desc = clean_description(proj.get("description"))
         lang = proj.get("language") or "Unknown"
-        dot_color = proj.get("color") or LANG_COLORS.get(lang, "#a020f0")
+        dot_color = proj.get("color") or LANG_COLORS.get(lang, "#f59e0b")
         stars = proj.get("stars", 0)
         pushed = proj.get("pushed_at", "")
+        meta_bits = []
+        if stars > 0:
+            meta_bits.append(f"★ {stars}")
+        if pushed:
+            meta_bits.append(f"UPDATED {pushed}")
+        meta_right = "  ·  ".join(meta_bits)
 
-        desc_el = ""
-        if desc:
-            desc_el = (
-                f'    <text x="{x + 18}" y="{y + 64}" font-family="\'Segoe UI\', system-ui, sans-serif" '
-                f'font-size="12.5" fill="#cbd5e1">{html.escape(truncate(desc, 50))}</text>\n'
+        if idx == 0:
+            # Lead featured repository gets prominent asymmetric spotlight treatment (R-14).
+            box_h = 84 if desc else 64
+            desc_el = ""
+            if desc:
+                desc_el = (
+                    f'    <text x="52" y="{y + 56}" font-family="\'Segoe UI\', system-ui, -apple-system, sans-serif" '
+                    f'font-size="13" fill="#cbd5e1">{html.escape(truncate(desc, 84))}</text>\n'
+                )
+            elements.append(
+                f'  <g>\n'
+                f'    <rect x="32" y="{y}" width="816" height="{box_h}" rx="8" fill="#0b1222" stroke="#243149" stroke-width="1"/>\n'
+                f'    <rect x="32" y="{y + 12}" width="3" height="{box_h - 24}" rx="1.5" fill="#f59e0b"/>\n'
+                f'    <text x="52" y="{y + 30}" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+                f'font-size="15.5" font-weight="700" fill="#f8fafc">{name}</text>\n'
+                f'{desc_el}'
+                f'    <circle cx="834" cy="{y + 25}" r="4" fill="{dot_color}"/>\n'
+                f'    <text x="822" y="{y + 29}" text-anchor="end" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+                f'font-size="11.5" font-weight="600" fill="#e2e8f0">{html.escape(lang)}</text>\n'
+                f'    <text x="834" y="{y + (56 if desc else 48)}" text-anchor="end" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+                f'font-size="10.5" fill="#94a3b8">{html.escape(meta_right)}</text>\n'
+                f'  </g>'
             )
+            y += box_h + 18
+        else:
+            # Supporting repositories sit in clean horizontal manifest rows without awkward blank gaps.
+            row_h = 62 if desc else 44
+            if idx > 1:
+                elements.append(f'  <line x1="32" y1="{y}" x2="848" y2="{y}" stroke="#1c2538" stroke-width="1"/>')
+            desc_el = ""
+            if desc:
+                desc_el = (
+                    f'    <text x="56" y="{y + 46}" font-family="\'Segoe UI\', system-ui, -apple-system, sans-serif" '
+                    f'font-size="12" fill="#94a3b8">{html.escape(truncate(desc, 78))}</text>\n'
+                )
+            num = f"0{idx + 1}"
+            elements.append(
+                f'  <g>\n'
+                f'    <text x="32" y="{y + 26}" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+                f'font-size="10.5" fill="#94a3b8">{num}</text>\n'
+                f'    <text x="56" y="{y + 26}" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+                f'font-size="13.5" font-weight="600" fill="#f8fafc">{name}</text>\n'
+                f'{desc_el}'
+                f'    <circle cx="672" cy="{y + 22}" r="3.5" fill="{dot_color}"/>\n'
+                f'    <text x="683" y="{y + 26}" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+                f'font-size="11.5" fill="#cbd5e1">{html.escape(lang)}</text>\n'
+                f'    <text x="848" y="{y + 26}" text-anchor="end" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+                f'font-size="10.5" fill="#94a3b8">{html.escape(meta_right)}</text>\n'
+                f'  </g>'
+            )
+            y += row_h
 
-        meta_right = f"★ {stars}" if stars > 0 else (f"PUSHED {pushed}" if pushed else "")
-        cards_svg.append(
-            f'  <g>\n'
-            f'    <polygon points="{pts}" fill="none" stroke="#a020f0" stroke-width="2.4" opacity="0.28" filter="url(#cardGlow)"/>\n'
-            f'    <polygon points="{pts}" fill="#0a0f22" stroke="#7c3aed" stroke-width="1.35"/>\n'
-            f'    <polyline points="{x},{y + 24} {x},{y + cut} {x + cut},{y} {x + 30},{y}" fill="none" stroke="#22d3ee" stroke-width="1.8"/>\n'
-            f'    <text x="{x + 18}" y="{y + 34}" font-family="ui-monospace, \'SFMono-Regular\', Consolas, monospace" '
-            f'font-size="14" font-weight="700" fill="#f8fafc">{title}</text>\n'
-            f'{desc_el}'
-            f'    <line x1="{x + 18}" y1="{y + 84}" x2="{x + card_w - 18}" y2="{y + 84}" stroke="#1e293b" stroke-width="1"/>\n'
-            f'    <circle cx="{x + 24}" cy="{y + 102}" r="4.5" fill="{dot_color}"/>\n'
-            f'    <text x="{x + 35}" y="{y + 106}" font-family="ui-monospace, \'SFMono-Regular\', Consolas, monospace" '
-            f'font-size="11.5" fill="#e2e8f0">{html.escape(lang)}</text>\n'
-            f'    <text x="{x + card_w - 18}" y="{y + 106}" text-anchor="end" font-family="ui-monospace, \'SFMono-Regular\', Consolas, monospace" '
-            f'font-size="10.5" fill="#94a3b8">{html.escape(meta_right)}</text>\n'
-            f'  </g>'
+    if not projects:
+        elements.append(
+            f'  <text x="32" y="{y + 24}" font-family="ui-monospace, \'SFMono-Regular\', Menlo, Consolas, monospace" '
+            f'font-size="12" fill="#94a3b8">No public repositories available yet.</text>'
         )
+        y += 44
 
-    outer_pts = f"16,4 864,4 876,16 876,{height - 16} 864,{height - 4} 16,{height - 4} 4,{height - 16} 4,16"
+    height = y + 20
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 {height}" width="880" height="{height}" role="img" aria-label="Featured GitHub projects for 1AbidD">
   <defs>
     <linearGradient id="prBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060914"/>
-      <stop offset="100%" stop-color="#0e1227"/>
+      <stop offset="0%" stop-color="#05070c"/>
+      <stop offset="100%" stop-color="#0b101b"/>
     </linearGradient>
-    <linearGradient id="prBorder" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a020f0" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.8"/>
-    </linearGradient>
-    <filter id="cardGlow" x="-8%" y="-15%" width="116%" height="130%">
-      <feGaussianBlur stdDeviation="3.2"/>
-    </filter>
   </defs>
 
-  <polygon points="{outer_pts}" fill="url(#prBg)" stroke="url(#prBorder)" stroke-width="1.4"/>
-  <g font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace">
-    <rect x="22" y="22" width="6" height="6" fill="#22d3ee"/>
-    <text x="36" y="29" font-size="12" font-weight="700" fill="#c4b5fd" letter-spacing="1.2">MISSION LOG // FEATURED REPOSITORIES</text>
-    <text x="858" y="29" text-anchor="end" font-size="10.5" fill="#94a3b8">SOURCE: {source_tag}</text>
+  <rect x="0.5" y="0.5" width="879" height="{height - 1}" rx="12" fill="url(#prBg)" stroke="#1c2538" stroke-width="1.2"/>
+
+  <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">
+    <polygon points="36,24 40,28 36,32 32,28" fill="#f59e0b"/>
+    <text x="50" y="32" font-size="11.5" font-weight="700" fill="#f8fafc" letter-spacing="1.4">MISSION LOG // FEATURED REPOSITORIES</text>
+    <text x="848" y="32" text-anchor="end" font-size="10.5" fill="#94a3b8">SOURCE: {html.escape(source_tag)}</text>
+    <line x1="32" y1="46" x2="848" y2="46" stroke="#1c2538" stroke-width="1"/>
   </g>
 
-{chr(10).join(cards_svg)}
+{chr(10).join(elements)}
 </svg>
 """
-
-
-def build_stack_icons_markdown(tools: list[str]) -> str:
-    skill_ids: list[str] = []
-    extra_shields: list[str] = []
-
-    for tool in tools:
-        if tool in SKILLICON_MAP:
-            icon_id = SKILLICON_MAP[tool]
-            if icon_id not in skill_ids:
-                skill_ids.append(icon_id)
-        elif tool in SHIELD_BADGE_MAP:
-            label, logo = SHIELD_BADGE_MAP[tool]
-            badge_url = (
-                f"https://img.shields.io/badge/{label}-0b0f1e"
-                f"?style=for-the-badge&amp;logo={logo}&amp;logoColor=c4b5fd&amp;labelColor=7c3aed"
-            )
-            extra_shields.append(f'<img src="{badge_url}" alt="{html.escape(tool)}" height="28" />')
-
-    blocks: list[str] = []
-    if skill_ids:
-        joined = ",".join(skill_ids)
-        blocks.append(
-            f'<p align="center">\n'
-            f'  <img src="https://skillicons.dev/icons?i={joined}&amp;theme=dark" alt="Detected tech stack icons" height="48" />\n'
-            f'</p>'
-        )
-    if extra_shields:
-        blocks.append(
-            '<p align="center">\n  ' + "\n  ".join(extra_shields) + "\n</p>"
-        )
-    return "\n".join(blocks)
 
 
 def build_project_links_markdown(projects: list[dict[str, Any]]) -> str:
@@ -613,12 +659,13 @@ def replace_marker_block(text: str, marker: str, replacement: str) -> str:
 
 def main() -> None:
     repos = fetch_non_fork_repos()
+    telemetry = fetch_user_telemetry(repos)
     lang_rows, tools = collect_stack(repos)
     projects, source_tag = fetch_featured_projects(repos)
 
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
-    tech_svg = render_tech_stack_svg(lang_rows, tools, len(repos))
+    tech_svg = render_tech_stack_svg(lang_rows, tools, telemetry)
     tech_path = ASSETS_DIR / "tech-stack.svg"
     tech_path.write_text(tech_svg, encoding="utf-8")
 
@@ -628,11 +675,11 @@ def main() -> None:
 
     if README_PATH.is_file():
         readme = README_PATH.read_text(encoding="utf-8")
-        updated = replace_marker_block(readme, "STACK_ICONS", build_stack_icons_markdown(tools))
-        updated = replace_marker_block(updated, "PROJECTS_LINKS", build_project_links_markdown(projects))
+        updated = replace_marker_block(readme, "PROJECTS_LINKS", build_project_links_markdown(projects))
         if updated != readme:
             README_PATH.write_text(updated, encoding="utf-8")
 
+    print(f"Telemetry: {telemetry}")
     print(f"Detected languages: {[r[0] for r in lang_rows]}")
     print(f"Detected tools: {tools}")
     print(f"Featured projects ({source_tag}): {[p['name'] for p in projects]}")
