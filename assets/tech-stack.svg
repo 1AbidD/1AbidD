@@ -17,7 +17,7 @@
   <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">
     <polygon points="36,24 40,28 36,32 32,28" fill="#f59e0b"/>
     <text x="50" y="32" font-size="11.5" font-weight="700" fill="#f8fafc" letter-spacing="1.4">TELEMETRY // STACK &amp; ACTIVITY</text>
-    <text x="848" y="32" text-anchor="end" font-size="10.5" fill="#94a3b8">AUTO-SYNC 2026-12-25</text>
+    <text x="848" y="32" text-anchor="end" font-size="10.5" fill="#94a3b8">AUTO-SYNC 2026-12-26</text>
     <line x1="32" y1="46" x2="848" y2="46" stroke="#1c2538" stroke-width="1"/>
   </g>
 
