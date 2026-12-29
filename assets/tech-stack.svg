@@ -17,19 +17,19 @@
   <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">
     <polygon points="36,24 40,28 36,32 32,28" fill="#f59e0b"/>
     <text x="50" y="32" font-size="11.5" font-weight="700" fill="#f8fafc" letter-spacing="1.4">TELEMETRY // STACK &amp; ACTIVITY</text>
-    <text x="848" y="32" text-anchor="end" font-size="10.5" fill="#94a3b8">AUTO-SYNC 2026-12-28</text>
+    <text x="848" y="32" text-anchor="end" font-size="10.5" fill="#94a3b8">AUTO-SYNC 2026-12-29</text>
     <line x1="32" y1="46" x2="848" y2="46" stroke="#1c2538" stroke-width="1"/>
   </g>
 
   <g>
     <text x="32.0" y="74" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8" letter-spacing="1.2">PUBLIC REPOS</text>
-    <text x="32.0" y="102" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#f8fafc">7</text>
+    <text x="32.0" y="102" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#f8fafc">8</text>
     <line x1="236.0" y1="62" x2="236.0" y2="108" stroke="#1c2538" stroke-width="1"/>
     <text x="254.0" y="74" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8" letter-spacing="1.2">DETECTED TOOLS</text>
     <text x="254.0" y="102" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#7dd3fc">18</text>
     <line x1="440.0" y1="62" x2="440.0" y2="108" stroke="#1c2538" stroke-width="1"/>
     <text x="458.0" y="74" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8" letter-spacing="1.2">12M CONTRIBUTIONS</text>
-    <text x="458.0" y="102" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#fbbf24">132</text>
+    <text x="458.0" y="102" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#fbbf24">137</text>
     <line x1="644.0" y1="62" x2="644.0" y2="108" stroke="#1c2538" stroke-width="1"/>
     <text x="662.0" y="74" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#94a3b8" letter-spacing="1.2">TOTAL STARS</text>
     <text x="662.0" y="102" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#fde68a">1</text>
@@ -40,45 +40,45 @@
 
   <rect x="32" y="148" width="816" height="8" rx="4" fill="#111d35"/>
   <g clip-path="url(#spectrumClip)">
-    <rect x="32.0" y="148" width="368.6" height="8" fill="#f59e0b"/>
-    <rect x="402.1" y="148" width="262.2" height="8" fill="#fb923c"/>
-    <rect x="665.8" y="148" width="152.3" height="8" fill="#7dd3fc"/>
-    <rect x="819.5" y="148" width="12.4" height="8" fill="#a78bfa"/>
-    <rect x="833.4" y="148" width="7.9" height="8" fill="#94a3b8"/>
-    <rect x="842.8" y="148" width="5.2" height="8" fill="#fcd34d"/>
+    <rect x="32.0" y="148" width="443.3" height="8" fill="#f59e0b"/>
+    <rect x="476.8" y="148" width="198.7" height="8" fill="#fb923c"/>
+    <rect x="677.0" y="148" width="105.6" height="8" fill="#7dd3fc"/>
+    <rect x="784.1" y="148" width="46.9" height="8" fill="#fcd34d"/>
+    <rect x="832.4" y="148" width="8.6" height="8" fill="#a78bfa"/>
+    <rect x="842.5" y="148" width="5.5" height="8" fill="#94a3b8"/>
   </g>
 
   <g>
     <circle cx="37" cy="178" r="3.5" fill="#f59e0b"/>
     <text x="49" y="182" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e2e8f0">Python</text>
     <rect x="190" y="174" width="166" height="6" rx="3" fill="#111d35"/>
-    <rect x="190" y="174" width="75.4" height="6" rx="3" fill="#f59e0b"/>
-    <text x="424" y="182" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">45.4%</text>
+    <rect x="190" y="174" width="90.8" height="6" rx="3" fill="#f59e0b"/>
+    <text x="424" y="182" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">54.7%</text>
     <circle cx="457" cy="178" r="3.5" fill="#fb923c"/>
     <text x="469" y="182" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e2e8f0">Jupyter Notebook</text>
     <rect x="610" y="174" width="166" height="6" rx="3" fill="#111d35"/>
-    <rect x="610" y="174" width="53.7" height="6" rx="3" fill="#fb923c"/>
-    <text x="844" y="182" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">32.3%</text>
+    <rect x="610" y="174" width="40.7" height="6" rx="3" fill="#fb923c"/>
+    <text x="844" y="182" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">24.5%</text>
     <circle cx="37" cy="208" r="3.5" fill="#7dd3fc"/>
     <text x="49" y="212" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e2e8f0">Dart</text>
     <rect x="190" y="204" width="166" height="6" rx="3" fill="#111d35"/>
-    <rect x="190" y="204" width="31.2" height="6" rx="3" fill="#7dd3fc"/>
-    <text x="424" y="212" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">18.8%</text>
-    <circle cx="457" cy="208" r="3.5" fill="#a78bfa"/>
-    <text x="469" y="212" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e2e8f0">C++</text>
+    <rect x="190" y="204" width="21.6" height="6" rx="3" fill="#7dd3fc"/>
+    <text x="424" y="212" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">13.0%</text>
+    <circle cx="457" cy="208" r="3.5" fill="#fcd34d"/>
+    <text x="469" y="212" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e2e8f0">HTML</text>
     <rect x="610" y="204" width="166" height="6" rx="3" fill="#111d35"/>
-    <rect x="610" y="204" width="4.0" height="6" rx="3" fill="#a78bfa"/>
-    <text x="844" y="212" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">1.5%</text>
-    <circle cx="37" cy="238" r="3.5" fill="#94a3b8"/>
-    <text x="49" y="242" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e2e8f0">CMake</text>
+    <rect x="610" y="204" width="9.6" height="6" rx="3" fill="#fcd34d"/>
+    <text x="844" y="212" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">5.8%</text>
+    <circle cx="37" cy="238" r="3.5" fill="#a78bfa"/>
+    <text x="49" y="242" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e2e8f0">C++</text>
     <rect x="190" y="234" width="166" height="6" rx="3" fill="#111d35"/>
-    <rect x="190" y="234" width="4.0" height="6" rx="3" fill="#94a3b8"/>
-    <text x="424" y="242" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">1.0%</text>
-    <circle cx="457" cy="238" r="3.5" fill="#fcd34d"/>
-    <text x="469" y="242" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e2e8f0">HTML</text>
+    <rect x="190" y="234" width="4.0" height="6" rx="3" fill="#a78bfa"/>
+    <text x="424" y="242" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">1.1%</text>
+    <circle cx="457" cy="238" r="3.5" fill="#94a3b8"/>
+    <text x="469" y="242" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e2e8f0">CMake</text>
     <rect x="610" y="234" width="166" height="6" rx="3" fill="#111d35"/>
-    <rect x="610" y="234" width="4.0" height="6" rx="3" fill="#fcd34d"/>
-    <text x="844" y="242" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">0.6%</text>
+    <rect x="610" y="234" width="4.0" height="6" rx="3" fill="#94a3b8"/>
+    <text x="844" y="242" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" fill="#94a3b8">0.7%</text>
   </g>
 
   <g font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">
@@ -87,41 +87,41 @@
   </g>
 
   <g>
-    <rect x="32.0" y="306" width="69.7" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="66.8" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Jupyter</text>
-    <rect x="108.7" y="306" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="140.0" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Python</text>
-    <rect x="178.3" y="306" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="209.6" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Pandas</text>
-    <rect x="247.9" y="306" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="275.9" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">NumPy</text>
-    <rect x="310.9" y="306" width="105.2" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="363.5" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Scikit-learn</text>
-    <rect x="423.1" y="306" width="83.9" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="465.0" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Streamlit</text>
-    <rect x="514.0" y="306" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="545.3" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">SQLite</text>
-    <rect x="583.6" y="306" width="76.8" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="622.0" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Pydantic</text>
-    <rect x="667.4" y="306" width="105.2" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="720.0" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Hugging Face</text>
-    <rect x="32.0" y="338" width="69.7" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="66.8" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Flutter</text>
-    <rect x="108.7" y="338" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="136.7" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Dart</text>
-    <rect x="171.7" y="338" width="76.8" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="210.1" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Firebase</text>
-    <rect x="255.5" y="338" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="286.8" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Docker</text>
-    <rect x="325.1" y="338" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="353.1" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Flask</text>
-    <rect x="388.1" y="338" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="416.1" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">HTML</text>
-    <rect x="451.1" y="338" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="482.4" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Gradio</text>
-    <rect x="520.7" y="338" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="548.7" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">CMake</text>
-    <rect x="583.7" y="338" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
-    <text x="611.7" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">C++</text>
+    <rect x="32.0" y="306" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="63.3" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Python</text>
+    <rect x="101.6" y="306" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="132.9" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Pandas</text>
+    <rect x="171.2" y="306" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="199.2" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">NumPy</text>
+    <rect x="234.2" y="306" width="69.7" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="269.0" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Jupyter</text>
+    <rect x="310.9" y="306" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="338.9" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Flask</text>
+    <rect x="373.9" y="306" width="105.2" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="426.5" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Scikit-learn</text>
+    <rect x="486.1" y="306" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="514.1" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">HTML</text>
+    <rect x="549.1" y="306" width="83.9" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="591.0" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Streamlit</text>
+    <rect x="640.0" y="306" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="671.3" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">SQLite</text>
+    <rect x="709.6" y="306" width="76.8" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="748.0" y="322" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Pydantic</text>
+    <rect x="32.0" y="338" width="105.2" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="84.6" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Hugging Face</text>
+    <rect x="144.2" y="338" width="69.7" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="179.0" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Flutter</text>
+    <rect x="220.9" y="338" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="248.9" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Dart</text>
+    <rect x="283.9" y="338" width="76.8" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="322.3" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Firebase</text>
+    <rect x="367.7" y="338" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="399.0" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Docker</text>
+    <rect x="437.3" y="338" width="62.6" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="468.6" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">Gradio</text>
+    <rect x="506.9" y="338" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="534.9" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">CMake</text>
+    <rect x="569.9" y="338" width="56.0" height="24" rx="6" fill="#0d1424" stroke="#1e293b" stroke-width="1"/>
+    <text x="597.9" y="354" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#cbd5e1">C++</text>
   </g>
 </svg>
