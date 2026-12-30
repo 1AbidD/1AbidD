@@ -28,7 +28,7 @@ Terbuka buat diskusi soal data, bikin aplikasi bareng, atau sekadar tukar ide pr
 
 <!-- PROJECTS_LINKS:START -->
 <p align="center">
-  <a href="https://github.com/1AbidD/Auto-Trading-Room-">Auto-Trading-Room-</a> &nbsp;&middot;&nbsp; <a href="https://github.com/1AbidD/retail-rfm-segmentation-p15">retail-rfm-segmentation-p15</a> &nbsp;&middot;&nbsp; <a href="https://github.com/1AbidD/enki-">enki-</a> &nbsp;&middot;&nbsp; <a href="https://github.com/1AbidD/APPS-KEUANGAN">APPS-KEUANGAN</a>
+  <a href="https://github.com/1AbidD/retail-rfm-segmentation-p15">retail-rfm-segmentation-p15</a> &nbsp;&middot;&nbsp; <a href="https://github.com/1AbidD/Auto-Trading-Room-">Auto-Trading-Room-</a> &nbsp;&middot;&nbsp; <a href="https://github.com/1AbidD/enki-">enki-</a> &nbsp;&middot;&nbsp; <a href="https://github.com/1AbidD/APPS-KEUANGAN">APPS-KEUANGAN</a>
 </p>
 <!-- PROJECTS_LINKS:END -->
 
